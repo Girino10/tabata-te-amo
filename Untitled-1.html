@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Para Tabata ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    color: white;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ff4e8b, #ff9ecf);
+}
+
+.fundo-nome {
+    position: fixed;
+    font-size: 120px;
+    color: rgba(255,255,255,0.05);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: girar 20s linear infinite;
+    white-space: nowrap;
+}
+
+@keyframes girar {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+h1 {
+    margin-top: 30px;
+    font-size: 36px;
+    animation: brilho 2s infinite alternate;
+}
+
+@keyframes brilho {
+    from { text-shadow: 0 0 10px white; }
+    to { text-shadow: 0 0 30px white; }
+}
+
+#contador {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.carta {
+    width: 250px;
+    height: 150px;
+    background: white;
+    margin: 20px auto;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+}
+
+.carta::before {
+    content: "💌 Clique para abrir";
+    color: #ff4e8b;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.conteudo-carta {
+    display: none;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 20px;
+}
+
+.poema {
+    margin: 15px auto;
+    width: 80%;
+    max-width: 600px;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 15px;
+}
+
+.coracao {
+    position: absolute;
+    font-size: 25px;
+    animation: subir 5s linear infinite;
+    cursor: pointer;
+}
+
+@keyframes subir {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+
+#placar {
+    position: fixed;
+    top: 10px;
+    right: 20px;
+    font-size: 20px;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: #ff4e8b;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+iframe {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="fundo-nome">TABATA ❤️ TABATA ❤️</div>
+
+<h1>❤️ Desde 19 de Setembro de 2024 ❤️</h1>
+<h2>Se tudo der certo… Outubro é nosso começo 💖</h2>
+
+<div id="contador"></div>
+<div id="placar">❤️ Pontos: 0</div>
+
+<div class="carta" onclick="abrirCarta()"></div>
+
+<div class="conteudo-carta" id="conteudoCarta">
+    <p>
+    Desde 19 de setembro de 2024 você se tornou especial pra mim.  
+    Ainda não temos um título… mas temos sentimento.  
+    E se tudo der certo, outubro vai marcar oficialmente o nosso começo. ❤️
+    </p>
+</div>
+
+<div class="poema">
+Você chegou devagar,<br>
+Mas ficou de vez.<br>
+Se depender de mim,<br>
+Outubro é só o início da nossa vez.
+</div>
+
+<button onclick="pedidoFinal()">Clique aqui 💖</button>
+
+<!-- Música -->
+<iframe src="https://www.youtube.com/embed/6HkZ6bE8v9U?autoplay=1&loop=1&playlist=6HkZ6bE8v9U"></iframe>
+
+<script>
+let pontos = 0;
+
+const dataInicio = new Date("2024-09-19");
+
+function atualizarContador() {
+    const agora = new Date();
+    const diff = agora - dataInicio;
+
+    const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const horas = Math.floor(diff / (1000 * 60 * 60)) % 24;
+    const minutos = Math.floor(diff / (1000 * 60)) % 60;
+
+    document.getElementById("contador").innerText =
+        "Estamos vivendo isso há: " + dias + " dias, " + horas + " horas e " + minutos + " minutos ❤️";
+}
+
+setInterval(atualizarContador, 1000);
+
+function abrirCarta() {
+    document.getElementById("conteudoCarta").style.display = "block";
+}
+
+function criarCoracao() {
+    const coracao = document.createElement("div");
+    coracao.classList.add("coracao");
+    coracao.innerHTML = "❤️";
+    coracao.style.left = Math.random() * 100 + "vw";
+
+    coracao.onclick = function() {
+        pontos++;
+        document.getElementById("placar").innerText = "❤️ Pontos: " + pontos;
+        coracao.remove();
+    };
+
+    document.body.appendChild(coracao);
+
+    setTimeout(() => {
+        coracao.remove();
+    }, 5000);
+}
+
+function pedidoFinal() {
+    alert("Se depender de mim… outubro vai ser só o começo da nossa história ❤️");
+}
+
+setInterval(criarCoracao, 600);
+</script>
+
+</body>
+</html>
